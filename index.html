@@ -3,336 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Miguel Rodrigues</title>
-  <meta name="description" content="Projects by Miguel Rodrigues: Flight Companion and Outrora.">
-  <meta name="theme-color" content="#07090d">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
-  <style>
-    :root {
-      --bg: #07090d;
-      --text: #eef1f5;
-      --muted: #9aa3ae;
-      --card: rgba(18, 22, 30, .62);
-      --border: rgba(255, 255, 255, .09);
-      --accent: #6ea8fe;
-      --accent-2: #f2b766;
-    }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; height: 100%; }
-    body {
-      background:
-        radial-gradient(ellipse 80% 60% at 75% 40%, rgba(110,168,254,.10), transparent 70%),
-        var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
-      overflow-x: hidden;
-    }
-
-    /* 3D globe sits behind everything and never blocks clicks */
-    #globe {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 1.2s ease;
-    }
-    #globe.ready { opacity: 1; }
-
-    main {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 48px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .content { max-width: 520px; }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: .8rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-    .eyebrow::before {
-      content: "";
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--accent-2);
-      box-shadow: 0 0 12px var(--accent-2);
-    }
-    h1 {
-      font-size: clamp(2.4rem, 7vw, 4rem);
-      line-height: 1.05;
-      letter-spacing: -.03em;
-      margin: 0 0 1rem;
-    }
-    .intro { color: var(--muted); font-size: 1.05rem; margin: 0 0 2.5rem; }
-
-    .cards { display: grid; gap: 14px; }
-    .card {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      padding: 20px 22px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      color: inherit;
-      text-decoration: none;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      transition: border-color .2s, transform .2s, background .2s;
-    }
-    .card:hover, .card:focus-visible {
-      border-color: var(--accent);
-      background: rgba(24, 30, 42, .75);
-      transform: translateY(-2px);
-      outline: none;
-    }
-    .icon {
-      flex: none;
-      width: 52px; height: 52px;
-      display: grid; place-items: center;
-      font-size: 1.6rem;
-      border-radius: 14px;
-      background: rgba(255,255,255,.05);
-      border: 1px solid var(--border);
-    }
-    .card-body { flex: 1; min-width: 0; }
-    .card h2 { margin: 0 0 2px; font-size: 1.15rem; }
-    .card h2:has(.badge) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: .7rem;
-      font-weight: 600;
-      letter-spacing: .02em;
-      vertical-align: middle;
-      color: #1b1406;
-      background: var(--accent-2);
-    }
-    .card p { margin: 0; color: var(--muted); font-size: .93rem; }
-    .arrow {
-      flex: none;
-      font-size: 1.3rem;
-      color: var(--muted);
-      transition: transform .2s, color .2s;
-    }
-    .card:hover .arrow, .card:focus-visible .arrow { transform: translateX(4px); color: var(--accent); }
-
-    footer {
-      margin-top: 3rem;
-      color: var(--muted);
-      font-size: .85rem;
-    }
-    footer a { color: inherit; }
-    footer a:hover { color: var(--text); }
-
-    /* On phones the globe sits behind the text, so dim it a bit more */
-    @media (max-width: 760px) {
-      main { justify-content: flex-end; padding-bottom: 40px; }
-      #globe.ready { opacity: .45; }
-    }
-  </style>
+  <title>Miguel Rodrigues — Software Developer</title>
+  <meta name="description" content="Software projects by Miguel Rodrigues in Lisbon, Portugal. Explore Flight Companion, Outrora, QuantumTrace and Mellow, built for Beyond the Clinic at Junction 2026.">
+  <meta name="theme-color" content="#06090f">
+  <link rel="icon" href="assets/mr.svg">
+  <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="portfolio.js"></script>
+  <script defer src="assets/land.js"></script>
+  <script defer src="globe.js"></script>
 </head>
 <body>
-  <canvas id="globe" aria-hidden="true"></canvas>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.27-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.12-3.05 0 0 .96-.31 3.16 1.18a10.89 10.89 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05a4.46 4.46 0 0 1 1.18 3.09c0 4.42-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.15c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .7Z"/>
+    </symbol>
+  </svg>
 
-  <main>
-    <div class="content">
-      <div class="eyebrow">Lisbon, Portugal</div>
-      <h1>Miguel Rodrigues</h1>
-      <p class="intro">Things I've built. Pick one.</p>
+  <header class="wrap">
+    <img src="assets/mr.svg" alt="MR" width="60" height="32">
+    <nav aria-label="Profile">
+      <a href="https://github.com/miguelroddev"><svg class="github" aria-hidden="true"><use href="#github"/></svg>GitHub<svg aria-hidden="true"><use href="#external"/></svg></a>
+    </nav>
+  </header>
 
-      <nav class="cards" aria-label="Projects">
-        <a class="card" href="https://flightcompanion.miguelrodrigues.dev/">
-          <span class="icon" aria-hidden="true">✈️</span>
-          <div class="card-body">
-            <h2>Flight Companion</h2>
-            <p>Your companion for every flight.</p>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="name">
+      <div class="bio">
+        <div class="location">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+          Lisbon, Portugal <time id="clock"></time>
+        </div>
+        <h1 id="name">Miguel<br>Rodrigues<span>.</span></h1>
+        <p>Software developer building interactive maps, games and tools for the web.</p>
+      </div>
+      <div class="world">
+        <canvas id="globe" aria-label="Interactive globe showing routes from Lisbon. Drag or use the arrow keys to rotate." tabindex="0"></canvas>
+        <button id="motion" hidden aria-label="Pause animation">
+          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12m6-12v12"/></svg>
+          <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7Z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">Selected projects</h2>
+        <div class="views" role="group" aria-label="Project layout" hidden>
+          <button aria-pressed="true" aria-label="Grid view" title="Grid view" data-view="grid">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+            </svg>
+          </button>
+          <button aria-pressed="false" aria-label="List view" title="List view" data-view="list">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="projects">
+        <article>
+          <img src="assets/flight.jpg" width="832" height="466" alt="">
+          <div class="details">
+            <h3><a href="https://flightcompanion.miguelrodrigues.dev/">Flight Companion<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p>Explore airports and flight connections around the world.</p>
           </div>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
+        </article>
+        <article>
+          <img src="assets/outrora.jpg" width="832" height="466" alt="">
+          <div class="details">
+            <h3>Outrora</h3>
+            <p>Step into Portuguese history and guess the place and year.</p>
+          </div>
+        </article>
+        <article>
+          <img src="assets/quantum.jpg" width="832" height="466" alt="" loading="lazy">
+          <div class="details">
+            <div class="event">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0ZM7 5H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5m-4 3v6m-4 0h8"/></svg>
+              JunctionX Lisbon winner
+            </div>
+            <h3><a href="https://quantumtrace-three.vercel.app/">QuantumTrace<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p>Identify cryptography vulnerable to quantum computers.</p>
+          </div>
+        </article>
+        <article>
+          <img src="assets/mellow.jpg" width="832" height="466" alt="" loading="lazy">
+          <div class="details">
+            <div class="event">Junction 2026 · Espoo, Finland</div>
+            <h3><a href="https://mellow-gamma-coral.vercel.app/">Mellow<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p>Daily check-ins and peer support after depression treatment.</p>
+            <a class="source" href="https://github.com/davidzrs/beyond-the-clinic"><svg aria-hidden="true"><use href="#github"/></svg>Beyond the Clinic<svg aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-        <div class="card">
-          <span class="icon" aria-hidden="true">🏛️</span>
-          <div class="card-body">
-            <h2>Outrora</h2>
-            <p>Guess the year and place of key moments in Portuguese history.</p>
+    <section class="contributions" aria-labelledby="open-source">
+      <h2 id="open-source">Open source</h2>
+      <div class="research">
+        <div>
+          <h3><a href="https://pequalnp.com/">P vs NP<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <p>I contributed machine-checked proofs in Lean 4 to an open research project on computational complexity.</p>
+          <div class="references">
+            <a href="https://github.com/open-goat/pequalnp-proofs/pulls?q=is%3Apr+author%3Amiguelroddev+is%3Amerged"><svg aria-hidden="true"><use href="#github"/></svg>5 merged PRs</a>
+            <a href="https://opengoat.com/u/miguelroddev">OpenGoat<svg aria-hidden="true"><use href="#external"/></svg></a>
           </div>
         </div>
-
-        <a class="card" href="https://quantumtrace-three.vercel.app/">
-          <span class="icon" aria-hidden="true">🔐</span>
-          <div class="card-body">
-            <h2>QuantumTrace <span class="badge">🏆 JunctionX Lisbon winner</span></h2>
-            <p>Finds vulnerabilities a quantum computer could exploit.</p>
-          </div>
-          <span class="arrow" aria-hidden="true">→</span>
-        </a>
-      </nav>
-
-      <footer>
-        © <span id="year">2026</span> Miguel Rodrigues · <a href="https://github.com/miguelroddev">GitHub</a>
-      </footer>
-    </div>
+        <svg class="orbit" viewBox="-180 -120 360 240" aria-hidden="true"></svg>
+      </div>
+      <div class="law">
+        <div>
+          <h3><a href="https://microchipgnu.github.io/portugalean/">portugalean<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <p>I ran an AI agent to check 48 flagged cross-references in Portuguese legislation.</p>
+        </div>
+        <a class="pull-request" href="https://github.com/microchipgnu/portugalean/pull/50"><svg aria-hidden="true"><use href="#github"/></svg>Merged PR #50</a>
+      </div>
+    </section>
   </main>
 
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-
-  <!-- Decorative globe. If this fails to load, the page still works exactly the same. -->
-  <script type="module">
-    import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
-    const canvas = document.getElementById('globe');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-    camera.position.set(0, 0, 5);
-
-    const globe = new THREE.Group();
-    scene.add(globe);
-
-    // Lat/lon (degrees) -> point on a unit sphere
-    function toVec(lat, lon, r = 1) {
-      const phi = (90 - lat) * Math.PI / 180;
-      const theta = (lon + 180) * Math.PI / 180;
-      return new THREE.Vector3(
-        -r * Math.sin(phi) * Math.cos(theta),
-         r * Math.cos(phi),
-         r * Math.sin(phi) * Math.sin(theta)
-      );
-    }
-
-    // Dotted sphere (evenly spread points)
-    const N = 2200;
-    const dots = new Float32Array(N * 3);
-    const golden = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < N; i++) {
-      const y = 1 - (i / (N - 1)) * 2;
-      const r = Math.sqrt(1 - y * y);
-      const t = golden * i;
-      dots.set([Math.cos(t) * r, y, Math.sin(t) * r], i * 3);
-    }
-    const dotGeo = new THREE.BufferGeometry();
-    dotGeo.setAttribute('position', new THREE.BufferAttribute(dots, 3));
-    globe.add(new THREE.Points(dotGeo, new THREE.PointsMaterial({
-      color: 0x6ea8fe, size: 0.014, transparent: true, opacity: 0.55, depthWrite: false
-    })));
-
-    // Faint solid core so dots on the back side are dimmed
-    globe.add(new THREE.Mesh(
-      new THREE.SphereGeometry(0.985, 48, 48),
-      new THREE.MeshBasicMaterial({ color: 0x07090d, transparent: true, opacity: 0.8 })
-    ));
-
-    // Lisbon marker
-    const lisbon = toVec(38.72, -9.14);
-    const marker = new THREE.Mesh(
-      new THREE.SphereGeometry(0.022, 16, 16),
-      new THREE.MeshBasicMaterial({ color: 0xf2b766 })
-    );
-    marker.position.copy(lisbon);
-    globe.add(marker);
-
-    // Routes from Lisbon (flights + Portuguese voyages)
-    const destinations = [
-      [-22.9, -43.2],  // Rio de Janeiro
-      [40.7, -74.0],   // New York
-      [15.5, 73.8],    // Goa
-      [22.2, 113.5],   // Macau
-      [-33.9, 18.4],   // Cape Town
-      [51.5, -0.1],    // London
-    ];
-    const SEG = 80;
-    const arcs = destinations.map(([lat, lon], i) => {
-      const end = toVec(lat, lon);
-      const lift = 0.08 + lisbon.angleTo(end) * 0.18;
-      const pts = [];
-      for (let s = 0; s <= SEG; s++) {
-        const t = s / SEG;
-        pts.push(lisbon.clone().lerp(end, t).normalize().multiplyScalar(1 + lift * Math.sin(Math.PI * t)));
-      }
-      const geo = new THREE.BufferGeometry().setFromPoints(pts);
-      const line = new THREE.Line(geo, new THREE.LineBasicMaterial({
-        color: i % 2 ? 0x6ea8fe : 0xf2b766, transparent: true, opacity: 0.9
-      }));
-      globe.add(line);
-
-      const endDot = new THREE.Mesh(
-        new THREE.SphereGeometry(0.012, 8, 8),
-        new THREE.MeshBasicMaterial({ color: 0xeef1f5 })
-      );
-      endDot.position.copy(end);
-      globe.add(endDot);
-
-      return { geo, offset: i / destinations.length };
-    });
-
-    globe.rotation.x = 0.35;
-    // Start facing Europe
-    globe.rotation.y = -Math.PI / 2 + 9.14 * Math.PI / 180 - 0.5;
-
-    // Layout: globe on the right on wide screens, centered on phones
-    function resize() {
-      const w = window.innerWidth, h = window.innerHeight;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      const wide = w > 760;
-      globe.position.set(wide ? 1.35 : 0, wide ? 0 : 0.75, 0);
-      globe.scale.setScalar(wide ? 1.25 : 1.05);
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    // Gentle parallax with the mouse
-    let mx = 0, my = 0;
-    window.addEventListener('pointermove', e => {
-      mx = (e.clientX / window.innerWidth - 0.5);
-      my = (e.clientY / window.innerHeight - 0.5);
-    });
-
-    const clock = new THREE.Clock();
-    function frame() {
-      const t = clock.getElapsedTime();
-      globe.rotation.y += 0.0012;
-      camera.position.x += (mx * 0.3 - camera.position.x) * 0.04;
-      camera.position.y += (-my * 0.3 - camera.position.y) * 0.04;
-      camera.lookAt(0, 0, 0);
-
-      // Each route draws itself, then fades out, on a loop
-      for (const a of arcs) {
-        const p = ((t * 0.22 + a.offset) % 1.5);
-        const head = Math.min(p, 1) * SEG;
-        const tail = Math.max(0, Math.min(p - 0.5, 1)) * SEG;
-        a.geo.setDrawRange(Math.floor(tail), Math.max(0, Math.ceil(head - tail)) + 1);
-      }
-      marker.scale.setScalar(1 + 0.35 * Math.sin(t * 3));
-
-      renderer.render(scene, camera);
-      if (!reduceMotion) requestAnimationFrame(frame);
-    }
-    if (reduceMotion) arcs.forEach(a => a.geo.setDrawRange(0, SEG + 1));
-    frame();
-    canvas.classList.add('ready');
-  </script>
+  <footer class="wrap">
+    <span>© <span id="year">2026</span> Miguel Rodrigues</span>
+    <a href="#top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </footer>
 </body>
 </html>
