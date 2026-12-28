@@ -69,7 +69,7 @@ nav a, footer a, .source {
 }
 nav .github { font-size: 20px; margin-right: 2px; }
 nav svg:last-child { color: var(--muted); }
-nav a:hover, footer a:hover, .source:hover { color: var(--blue); }
+nav a:hover, footer a:hover, a.source:hover { color: var(--blue); }
 
 .intro {
   position: relative;
